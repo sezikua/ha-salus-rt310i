@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.pytest_cache/
+
+# Vendor binaries must not be published
+*.apk
+
+# Research notes contain account-specific IDs
+ANALYSIS.md

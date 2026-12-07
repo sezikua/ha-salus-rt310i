@@ -1,0 +1,73 @@
+set_schedule:
+  target:
+    entity:
+      integration: salus_rt310i
+      domain: climate
+  fields:
+    schedule_type:
+      selector:
+        select:
+          translation_key: schedule_type
+          options:
+            - "all"
+            - "5_2"
+            - "individual"
+    all_days:
+      example: '[{"time": "06:30", "temperature": 21}, {"time": "22:00", "temperature": 17}]'
+      selector:
+        object:
+    weekdays:
+      example: '[{"time": "06:30", "temperature": 21}, {"time": "08:30", "temperature": 18}, {"time": "17:00", "temperature": 21.5}, {"time": "22:00", "temperature": 17}]'
+      selector:
+        object:
+    weekend:
+      example: '[{"time": "08:00", "temperature": 21.5}, {"time": "23:00", "temperature": 17}]'
+      selector:
+        object:
+    monday:
+      selector:
+        object:
+    tuesday:
+      selector:
+        object:
+    wednesday:
+      selector:
+        object:
+    thursday:
+      selector:
+        object:
+    friday:
+      selector:
+        object:
+    saturday:
+      selector:
+        object:
+    sunday:
+      selector:
+        object:
+
+set_holiday:
+  target:
+    entity:
+      integration: salus_rt310i
+      domain: climate
+  fields:
+    start:
+      selector:
+        datetime:
+    end:
+      required: true
+      selector:
+        datetime:
+
+cancel_holiday:
+  target:
+    entity:
+      integration: salus_rt310i
+      domain: climate
+
+resume_schedule:
+  target:
+    entity:
+      integration: salus_rt310i
+      domain: climate

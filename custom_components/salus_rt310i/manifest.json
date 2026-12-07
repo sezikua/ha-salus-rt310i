@@ -1,0 +1,13 @@
+{
+  "domain": "salus_rt310i",
+  "name": "Salus RT310i",
+  "codeowners": ["@sezikua"],
+  "config_flow": true,
+  "documentation": "https://github.com/sezikua/ha-salus-rt310i",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/sezikua/ha-salus-rt310i/issues",
+  "loggers": ["custom_components.salus_rt310i"],
+  "requirements": [],
+  "version": "1.0.0"
+}

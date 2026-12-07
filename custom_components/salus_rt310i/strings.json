@@ -1,0 +1,127 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Salus",
+        "description": "Use the e-mail and password of the official Salus RT310i app. All thermostats linked to the account are added. Only an MD5 hash of the password is stored.",
+        "data": {
+          "username": "E-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Salus again",
+        "description": "The Salus cloud rejected the stored login for {username}. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong e-mail or password, or the account is not activated yet.",
+      "cannot_connect": "Cannot reach the Salus cloud. Try again later.",
+      "no_devices": "No thermostats are linked to this account. Add one in the official app first."
+    },
+    "abort": {
+      "already_configured": "This Salus account is already configured.",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "This is a different Salus account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Salus RT310i options",
+        "data": {
+          "scan_interval": "Polling interval",
+          "auto_resume_schedule": "Return to the schedule when the next period starts",
+          "away_duration_days": "Length of the away (holiday) preset"
+        },
+        "data_description": {
+          "scan_interval": "How often to read the thermostat from the cloud, in seconds.",
+          "auto_resume_schedule": "A temperature change in schedule mode is a temporary override. When enabled, the override ends at the start of the next schedule period, like in the official app.",
+          "away_duration_days": "Selecting the away preset starts a holiday now for this many days. Use the set_holiday action for exact dates."
+        }
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "schedule": "Schedule",
+              "temporary_override": "Temporary override",
+              "manual": "Manual",
+              "away": "Holiday"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "room_temperature": { "name": "Room temperature" },
+      "target_temperature": { "name": "Target temperature" },
+      "frost_protection_temperature": { "name": "Frost protection temperature" },
+      "signal_strength": { "name": "Signal strength" }
+    },
+    "binary_sensor": {
+      "relay": { "name": "Heating" },
+      "frost_protection": { "name": "Frost protection active" },
+      "holiday": { "name": "Holiday" }
+    }
+  },
+  "exceptions": {
+    "thermostat_off": { "message": "The thermostat is off. Turn it on before setting a temperature." },
+    "holiday_active": { "message": "Holiday mode is active. Cancel it before setting a temperature." },
+    "unsupported_hvac_mode": { "message": "HVAC mode {mode} is not supported." },
+    "unsupported_preset": { "message": "Preset {preset} is not supported." },
+    "holiday_end_before_start": { "message": "The holiday must end after it starts." },
+    "invalid_schedule": { "message": "Invalid schedule: {error}" }
+  },
+  "selector": {
+    "schedule_type": {
+      "options": {
+        "all": "Same every day",
+        "5_2": "Weekdays / weekend (5/2)",
+        "individual": "Each day separately"
+      }
+    }
+  },
+  "services": {
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Writes the weekly heating schedule. Each day takes 1 to 6 periods: a start time (minutes in steps of 10) and a temperature (5-35 °C, steps of 0.5). Days you leave out keep their current periods.",
+      "fields": {
+        "schedule_type": { "name": "Schedule type", "description": "How days are grouped. Defaults to the current type." },
+        "all_days": { "name": "All days", "description": "Periods for every day (type all)." },
+        "weekdays": { "name": "Weekdays", "description": "Periods for Monday to Friday (type 5_2)." },
+        "weekend": { "name": "Weekend", "description": "Periods for Saturday and Sunday (type 5_2)." },
+        "monday": { "name": "Monday", "description": "Periods for Monday (type individual)." },
+        "tuesday": { "name": "Tuesday", "description": "Periods for Tuesday (type individual)." },
+        "wednesday": { "name": "Wednesday", "description": "Periods for Wednesday (type individual)." },
+        "thursday": { "name": "Thursday", "description": "Periods for Thursday (type individual)." },
+        "friday": { "name": "Friday", "description": "Periods for Friday (type individual)." },
+        "saturday": { "name": "Saturday", "description": "Periods for Saturday (type individual)." },
+        "sunday": { "name": "Sunday", "description": "Periods for Sunday (type individual)." }
+      }
+    },
+    "set_holiday": {
+      "name": "Set holiday",
+      "description": "Holds the frost protection temperature between two moments, in the thermostat's local time.",
+      "fields": {
+        "start": { "name": "Start", "description": "When the holiday begins. Defaults to now." },
+        "end": { "name": "End", "description": "When the holiday ends." }
+      }
+    },
+    "cancel_holiday": {
+      "name": "Cancel holiday",
+      "description": "Ends holiday mode."
+    },
+    "resume_schedule": {
+      "name": "Resume schedule",
+      "description": "Ends a temporary override, manual mode or off and follows the weekly schedule again."
+    }
+  }
+}
